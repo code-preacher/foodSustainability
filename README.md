@@ -1,52 +1,45 @@
-# 🌾 Sustainable Farming Practices Decision Support System (SFP DSS)
-🌾 Sustainable Farming Practices Decision Support System (SFP DSS) — An AI‑driven web application for predicting wheat yield. Built with Flask, scikit‑learn, and a responsive HTML/CSS frontend.
----
+# Sustainable Farming Practices Decision Support System
 
+A Flask web app that predicts wheat yield from crop data.
 
-## ✨ Features
-- **Yield Prediction**: Regression model for continuous yield estimates.
-- **Yield Classification**: Categorises yield into Low / Medium / High with probability scores.
-- **Responsive Web UI**: Mobile‑friendly HTML/CSS frontend.
-- **Real‑time Training & Prediction**: Train models on demand and get instant results.
-- **Secure & Scalable**: Modular architecture for easy updates and dataset expansion.
+## Features
 
----
+- Yield prediction with a random forest regressor
+- Yield class (Low, Medium or High) with a random forest classifier
+- Train the models on demand from the web page
 
-## 🏗 System Architecture
-**Three‑Tier Design**:
-1. **Presentation Layer** – Web interface for data input and results display.
-2. **Application Layer** – Preprocessing, model inference, and recommendation generation.
-3. **Data Layer** – Secure storage of datasets, model files, and configuration.
+## Built with
 
----
+- Python
+- Flask
+- scikit-learn
+- pandas
 
-## 🤖 Model Development
-- **Data Prep**: Cleaning, encoding, SMOTE balancing, stratified splitting.
-- **Baseline Models**: Decision Tree, Random Forest, Logistic Regression, SVM.
-- **Final Model**: XGBoost + SVM soft voting ensemble.
+## Getting started
 
----
+1. Install Python 3.
+2. Clone the repository and install the packages:
 
+   ```bash
+   git clone https://github.com/code-preacher/foodSustainability.git
+   cd foodSustainability
+   pip install -r requirements.txt
+   ```
+3. Run it:
 
-## 🚀 Installation
+   ```bash
+   python app.py
+   ```
+4. Open `http://localhost:5000`.
 
-### Prerequisites
-- Python 3.8+
-- pip
-- Virtual environment (recommended)
+## Project structure
 
-### Steps
-```bash
-# Clone the repository
-git clone https://github.com/code-preacher/foodSustainability.git
-cd foodSustainability
+| Folder | Contents |
+| --- | --- |
+| `data/` | Dataset |
+| `templates/` | HTML templates |
 
-# Create and activate virtual environment
-python -m venv venv
-source venv/bin/activate   # On Windows: venv\Scripts\activate
+## Notes
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the Flask app
-python app.py
+- The model uses only the wheat rows in `data/crop_yield.csv`.
+- Train the models before asking for a prediction.
